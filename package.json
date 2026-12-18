@@ -1,0 +1,12 @@
+{
+  "name": "framecalc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "取景尺 Framecalc — an offline, privacy-first field calculator for framing, depth of field, and ND long exposures.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/calc.test.cjs tests/site.test.cjs",
+    "check": "node --check src/calc.js && node --check src/app.js && node --check sw.js",
+    "package": "node scripts/package.mjs"
+  }
+}

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="theme-color" content="#0b161d">
+  <meta name="description" content="取景尺 Framecalc 的取景、景深与减光公式、默认示例、适用边界、数据与隐私说明。">
+  <title>公式与边界 · 取景尺 Framecalc</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+  <a class="skip-link" href="#guide">跳到正文</a>
+  <header class="guide-header">
+    <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> 返回取景尺</a>
+    <span class="header-stamp">FIELD MANUAL · 01</span>
+  </header>
+
+  <main id="guide">
+    <section class="manual-cover" aria-labelledby="guideTitle">
+      <div class="cover-copy">
+        <p class="cover-kicker">取景尺 · 拍摄前的算术</p>
+        <h1 id="guideTitle">公式、假设<br><em>与边界。</em></h1>
+        <p class="cover-lede">一个好用的数，得先知道你把它带到了哪里。这里把取景尺的每一条计算、默认值口径和不能替你决定的事，一次写清楚。</p>
+      </div>
+      <div class="cover-card" aria-label="版本与适用范围">
+        <div class="cover-card-top"><span>QUICK REFERENCE</span><span>v1.0.0</span></div>
+        <dl>
+          <div><dt>01</dt><dd>取景<small>取景范围 · 视角 · 等效焦距</small></dd></div>
+          <div><dt>02</dt><dd>景深<small>近界 · 远界 · 超焦距 · 容许弥散圆</small></dd></div>
+          <div><dt>03</dt><dd>减光<small>曝光时间 · 进光比例 · 常用快门</small></dd></div>
+        </dl>
+        <p>只做几何与曝光算术，不替你做审美与拍摄决定。</p>
+      </div>
+    </section>
+
+    <div class="manual-layout">
+      <aside class="toc" aria-label="本页目录">
+        <p class="toc-title">本页目录</p>
+        <ol>
+          <li><a href="#basis"><span>00</span> 先说清三件事</a></li>
+          <li><a href="#frame"><span>01</span> 取景：画面有多大</a></li>
+          <li><a href="#dof"><span>02</span> 景深：清晰到哪里</a></li>
+          <li><a href="#nd"><span>03</span> 减光：长曝要几秒</a></li>
+          <li><a href="#limits"><span>04</span> 输入范围与错误</a></li>
+          <li><a href="#data"><span>05</span> 离线与本地数据</a></li>
+        </ol>
+        <div class="toc-note"><span aria-hidden="true">◉</span><p>本手册是静态网页。不运行脚本，不读取你的输入，也不发送任何请求。</p></div>
+      </aside>
+
+      <article class="manual-body">
+        <section id="basis" class="chapter">
+          <div class="chapter-heading"><span class="chapter-no">00</span><div><p class="chapter-kicker">THREE THINGS FIRST</p><h2>先说清三件事</h2></div></div>
+          <p class="chapter-lede">这些数字是“对一张照片的物理近似”，不是相机的实测读数，也不是一张必然好看的照片。</p>
+          <div class="basis-grid">
+            <div class="basis-card"><span class="basis-icon">01</span><h3>几何，不是镜头实测</h3><p>取景按理想直线镜头与无限远对焦计算。真实镜头有畸变、暗角、呼吸效应和制造公差，近摄时尤其要留量。</p></div>
+            <div class="basis-card"><span class="basis-icon">02</span><h3>清晰，是一种观看约定</h3><p>景深采用薄透镜模型与“容许弥散圆”。什么算够清晰，随着观看尺寸、距离和裁切改变；没有唯一的景深。</p></div>
+            <div class="basis-card"><span class="basis-icon">03</span><h3>算术，不替代试拍</h3><p>减光时间是曝光估算。滤镜实际密度、叠片色偏、互易律、传感器噪声与现场光线，都值得用一张试拍复核。</p></div>
+          </div>
+        </section>
+
+        <section id="frame" class="chapter">
+          <div class="chapter-heading"><span class="chapter-no">01</span><div><p class="chapter-kicker">FRAME GEOMETRY</p><h2>取景：画面有多大</h2></div></div>
+          <p class="chapter-lede">输入画幅宽 <i>w</i>、高 <i>h</i>（mm）、镜头焦距 <i>f</i>（mm）与离主体的距离 <i>D</i>（m）。取景尺按画面四边平直、镜头对焦在无限远的直线投影来估算。</p>
+
+          <h3 class="formula-title">水平、垂直与对角视角</h3>
+          <div class="formula">
+            <p>θ<sub>横</sub> = 2 · arctan（w ÷ 2f）</p>
+            <p>θ<sub>竖</sub> = 2 · arctan（h ÷ 2f）</p>
+            <p>θ<sub>对角</sub> = 2 · arctan（√(w² + h²) ÷ 2f）</p>
+          </div>
+          <p>角度以度显示。注意这里的对角视角也按传感器对角线单独计算，不是把横、竖视角相加。</p>
+
+          <h3 class="formula-title">在距离 D 处，画面覆盖多大</h3>
+          <div class="formula">
+            <p>画面宽 W = D · w ÷ f</p>
+            <p>画面高 H = D · h ÷ f</p>
+            <p>覆盖面积 A = W · H</p>
+          </div>
+          <p>这条小距离近似在普通构图范围内够用；当距离接近焦距的几倍时，真实镜头的放大倍率与对焦机制会让直线投影关系不再是简单的相似三角形。</p>
+
+          <h3 class="formula-title">对角裁切系数与全画幅等效焦距</h3>
+          <div class="formula">
+            <p>全画幅对角线 d₃₅ = √(36² + 24²) ≈ 43.2666 mm</p>
+            <p>裁切系数 k = d₃₅ ÷ √(w² + h²)</p>
+            <p>全画幅等效焦距 f₃₅ = f · k</p>
+          </div>
+          <p>等效焦距只用于比较对角线视角。不同长宽比的画幅之间，它不能保证横向、竖向视角同时等效，也不改变实际景深、进光量或透视关系。“透视”由拍摄位置决定。</p>
+
+          <div class="example">
+            <div class="example-top"><span>默认示例</span><strong>35 mm 镜头 · 全画幅 36 × 24 mm · 距离 5 m</strong></div>
+            <div class="example-values">
+              <div><span>画面</span><strong>约 5.14 × 3.43 m</strong></div>
+              <div><span>水平 / 垂直 / 对角视角</span><strong>54.4° / 37.8° / 63.4°</strong></div>
+              <div><span>等效焦距 / 裁切系数</span><strong>35 mm / 1.00×</strong></div>
+              <div><span>覆盖面积</span><strong>约 17.63 m²</strong></div>
+            </div>
+          </div>
+
+          <div class="callout"><span class="callout-mark">边界</span><p>取景尺未计入近距离对焦时的呼吸效应、桶形或枕形畸变、倾斜移轴、裁切模式与后期增距镜。拍建筑、微距或在超广角边缘构图时，请把结果当起点，而不是实测值。</p></div>
+        </section>
+
+        <section id="dof" class="chapter">
+          <div class="chapter-heading"><span class="chapter-no">02</span><div><p class="chapter-kicker">THIN-LENS DEPTH</p><h2>景深：清晰到哪里</h2></div></div>
+          <p class="chapter-lede">输入焦距 <i>f</i>（mm）、光圈值 <i>N</i>、对焦距离 <i>s</i>（m）和画幅尺寸。取景尺使用薄透镜景深公式；所有内部运算统一用 mm。</p>
+
+          <h3 class="formula-title">容许弥散圆</h3>
+          <div class="formula">
+            <p>c = 传感器对角线 d ÷ 1500</p>
+            <p>d = √(w² + h²)</p>
+          </div>
+          <p><i>c</i> 是一颗点光源在像面上被允许形成的小圆直径。画幅越大，按这个约定允许的 <i>c</i> 也越大；它是“按常见观看条件，多小还能接受”的模型约定，不是传感器本身的固定属性。</p>
+
+          <h3 class="formula-title">超焦距、近界与远界</h3>
+          <div class="formula">
+            <p>超焦距 H = f² ÷ (N · c) + f</p>
+            <p>近界 D<sub>近</sub> = s · (H − f) ÷ (H + s − 2f)</p>
+            <p>远界 D<sub>远</sub> = s · (H − f) ÷ (H − s)　（s &lt; H）</p>
+            <p>当 s ≥ H 时，D<sub>远</sub> = ∞</p>
+          </div>
+          <p>注意这里的 <i>s</i>、<i>H</i>、<i>D</i> 都先换成 mm 再算。对焦距离在焦点处为 <i>s</i>：近侧范围是 s − D<sub>近</sub>，远侧是 D<sub>远</sub> − s；远界到无限远时，远侧范围也写作 ∞。景深总长在远界有限时是 D<sub>远</sub> − D<sub>近</sub>。</p>
+          <p>取景尺在浮点边界会对 <i>s</i> 与 <i>H</i> 加极小的相对容差，防止刚好填成超焦距附近时被舍入误判为有限远界。</p>
+
+          <h3 class="formula-title">放大倍率</h3>
+          <div class="formula"><p>倍率 m = f ÷ (s − f)　（均为 mm）</p></div>
+          <p>界面里，m ≥ 1 时写成 “x ×”；m &lt; 1 时写成 “1 : n”，更接近日常镜头的倍率习惯。它只是几何估算，不能代替镜头的实测放大倍率。</p>
+
+          <div class="example">
+            <div class="example-top"><span>默认示例</span><strong>全画幅 · 50 mm · f/2.8 · 对焦 3 m</strong></div>
+            <div class="example-values">
+              <div><span>清晰范围</span><strong>约 2.74–3.32 m</strong></div>
+              <div><span>焦点前 / 后</span><strong>约 26.1 cm / 31.6 cm</strong></div>
+              <div><span>景深总长</span><strong>约 57.7 cm</strong></div>
+              <div><span>超焦距</span><strong>约 31.00 m</strong></div>
+              <div><span>容许弥散圆</span><strong>0.0288 mm</strong></div>
+              <div><span>放大倍率</span><strong>1 : 59</strong></div>
+            </div>
+          </div>
+
+          <div class="callout"><span class="callout-mark">边界</span><p>景深不是“清晰 / 模糊”的硬分界，而是一条逐渐失焦的连续过渡。公式没有镜头呼吸、球差、彗差、场曲、对焦偏移或高像素 100% 观看下的更严格标准；缩图看会显得更深，放大或大幅裁切会显得更浅。近摄（放大倍率接近或大于 0.1×）时，请把结果当作保守参考并实拍确认。</p></div>
+        </section>
+
+        <section id="nd" class="chapter">
+          <div class="chapter-heading"><span class="chapter-no">03</span><div><p class="chapter-kicker">ND / LONG EXPOSURE</p><h2>减光：长曝要几秒</h2></div></div>
+          <p class="chapter-lede">先记下不加滤镜、在当前光圈和 ISO 下测得的基准快门时间 <i>t₀</i>，再填滤镜的标称减光档位 <i>S</i>。每增加 1 档，进光量减半，所以需要的曝光时间乘 2。</p>
+
+          <h3 class="formula-title">曝光时间与进光比例</h3>
+          <div class="formula">
+            <p>亮度衰减倍数 K = 2<sup>S</sup></p>
+            <p>新曝光时间 t = t₀ · K = t₀ · 2<sup>S</sup></p>
+            <p>进光量变为原来的 1 ÷ K；透光比例 = (1 ÷ 2<sup>S</sup>) × 100%</p>
+          </div>
+          <p>例如 10 档就是 2¹⁰ = 1024 倍；1/125 秒 × 1024 = 8.192 秒，约 8.19 秒。ND1000 是常见的商业标称（透光约千分之一），实际倍率往往接近 1024，二者差约 2.3%，这里按标称 10 档的 2¹⁰ 计算，不假设所有滤镜都精确等于标签。</p>
+
+          <h3 class="formula-title">对准相机常用快门</h3>
+          <p>结果会给出最接近的常用快门档位（1/3 档步进中的标准档）。当精确结果不超过 60 秒时，取景尺在 1/8000 秒到 60 秒的常用列表里，找与精确值在对数尺度上最接近的一档；这只是方便你在相机拨盘上找到附近的位置，不是把精确计算偷偷改掉。</p>
+          <ul class="compact-list">
+            <li><strong>常用档位</strong>仅提示“附近可设的快门”，仍应在实时取景或试拍里根据直方图微调光圈、ISO 或快门。</li>
+            <li><strong>超过 60 秒</strong>时不再给常用拨盘值，改用 B 门、快门线或外部计时器手动计时。</li>
+            <li><strong>多片叠加</strong>时档位相加（如 6 档 + 3 档 = 9 档），理论倍率相乘；叠片暗角、反射、偏色与曝光偏差不包含在公式里。</li>
+          </ul>
+
+          <div class="example">
+            <div class="example-top"><span>默认示例</span><strong>基准 1/125 秒 · 10 档 ND</strong></div>
+            <div class="example-values">
+              <div><span>建议曝光</span><strong>8.19 秒</strong></div>
+              <div><span>精确结果</span><strong>8.192 秒</strong></div>
+              <div><span>衰减倍数</span><strong>1024×</strong></div>
+              <div><span>透光比例</span><strong>约 0.0977%</strong></div>
+              <div><span>就近常用快门</span><strong>8 秒</strong></div>
+              <div><span>基准快门换算</span><strong>0.008 秒</strong></div>
+            </div>
+          </div>
+
+          <div class="formula-note"><strong>快门可以这样写：</strong><code>1/125</code>、<code>1/125s</code>、<code>1/125秒</code>、<code>0.5</code>、<code>2s</code>、<code>2秒</code>、<code>1.5″</code>、<code>30"</code>。空值、负数、零、字母混写或超过 1/8000–3600 秒范围会被拒绝。</div>
+
+          <div class="callout"><span class="callout-mark">边界</span><p>长曝结果默认互易律成立。胶片在极长曝光时可能失效，数码传感器的暗电流与热噪也会增加；不同滤镜、堆栈的密度偏差和偏色需靠实际试拍、白平衡与降噪处理。拍太阳或其他强光源前请使用适配的太阳滤镜，不要直视取景器。</p></div>
+        </section>
+
+        <section id="limits" class="chapter">
+          <div class="chapter-heading"><span class="chapter-no">04</span><div><p class="chapter-kicker">INPUTS &amp; REFUSALS</p><h2>输入范围与错误</h2></div></div>
+          <p class="chapter-lede">输入框可以输入小数或整数，不接受空值、非数字、单位串或超出范围的值。出错时结果区会收起，只在对应输入框下说明该怎么改；修正后立即重算。</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>字段</th><th>允许范围</th><th>说明</th></tr></thead>
+              <tbody>
+                <tr><td>焦距</td><td>1–2000 mm</td><td>取景与景深通用。</td></tr>
+                <tr><td>画幅宽 / 高</td><td>1–200 mm</td><td>仅自定义画幅使用；预设直接取标称尺寸。</td></tr>
+                <tr><td>取景距离</td><td>0.01–100000 m</td><td>从相机到主体的距离。</td></tr>
+                <tr><td>光圈值 N</td><td>0.7–128</td><td>越小，光圈开得越大。</td></tr>
+                <tr><td>对焦距离 s</td><td>0.05–100000 m，且 s &gt; f</td><td>必须大于焦距换算成的米数，否则薄透镜公式不适用。</td></tr>
+                <tr><td>ND 档位</td><td>0–24 档</td><td>可以是小数，用于叠加或非整数档滤镜。</td></tr>
+                <tr><td>基准快门</td><td>1/8000–3600 秒</td><td>需写成可识别的正数时间，支持分数与 s/秒/″ 后缀。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">画幅预设（mm）：全画幅 36 × 24；APS-C（索尼 / 尼康 / 富士）23.5 × 15.6；APS-C（佳能）22.3 × 14.9；M4/3 17.3 × 13；1 英寸 13.2 × 8.8；44 × 33 中画幅 43.8 × 32.9；以及自定义。预设是常见标称规格，并不代表每一个具体机型。</p>
+        </section>
+
+        <section id="data" class="chapter">
+          <div class="chapter-heading"><span class="chapter-no">05</span><div><p class="chapter-kicker">OFFLINE &amp; PRIVACY</p><h2>离线与本地数据</h2></div></div>
+          <div class="feature-list">
+            <div><span class="feature-mark">＝</span><div><h3>没有服务器，也没有上传</h3><p>计算在你的浏览器本地完成。页面不包含统计、广告、追踪像素或第三方字体；应用的内容安全策略禁止外部连接。页脚源代码链接只在你主动点击后才打开 GitHub。</p></div></div>
+            <div><span class="feature-mark">↻</span><div><h3>自动记住你的输入</h3><p>三组当前数值和上次使用的模式保存在此浏览器的 <code>localStorage</code>（键名 <code>framecalc:v1</code>）。不会跨设备同步，也不会被取景尺发送到别处。清除本站站点数据或使用无痕窗口会移除这些记录。</p></div></div>
+            <div><span class="feature-mark">↓</span><div><h3>可以装到桌面，断网也能算</h3><p>通过 HTTPS 访问时，页面注册同源的 Service Worker，把界面、脚本、图标与本手册预缓存。首次成功加载并激活后，即使断网刷新也能打开并继续计算。离线能力不包括 GitHub 源码链接或你自行添加的其他网址。</p></div></div>
+            <div><span class="feature-mark">▣</span><div><h3>复制只写进你的剪贴板</h3><p>点击“复制取景签 / 景深签 / 长曝签”时，取景尺把当前结果整理为纯文字，通过浏览器的剪贴板接口（必要时退回旧式复制）写入。是否粘贴、保存或分享，完全由你决定。</p></div></div>
+          </div>
+          <div class="source-note"><span>取景尺 Framecalc</span><p>离线摄影计算纸 · 源码与问题反馈见仓库页。公式与边界可能随版本更新，以本页随包的说明为准。</p></div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="guide-footer">
+    <a href="../index.html"><span aria-hidden="true">←</span> 回到计算台</a>
+    <p>把拍摄前的算术，留在拍摄前。</p>
+    <span>FRAMECALC · v1.0.0</span>
+  </footer>
+</body>
+</html>
