@@ -211,8 +211,8 @@
     const covered = formatCoverage(result.coverage.widthM, result.coverage.heightM);
     const context = `${formatSpanM(result.distanceM)} 处 · ${result.sensor.name} · ${F.formatNumber(result.sensor.widthMm, 1)} × ${F.formatNumber(result.sensor.heightMm, 1)} mm`;
     byId('frameContext').textContent = context;
-    byId('frameHeadline').textContent = `能装下 ${covered}`;
-    byId('frameDeck').textContent = `端平相机：左右各跨出 ${formatSpanM(result.coverage.widthM / 2)}，上下各越过中心 ${formatSpanM(result.coverage.heightM / 2)}。`;
+    byId('frameHeadline').textContent = `画面覆盖 ${covered}`;
+    byId('frameDeck').textContent = `以画面中心为基准：左右各延伸 ${formatSpanM(result.coverage.widthM / 2)}，上下各延伸 ${formatSpanM(result.coverage.heightM / 2)}。`;
     byId('frameFovH').textContent = `${F.formatNumber(result.fov.horizontalDeg, 1)}°`;
     byId('frameFovV').textContent = `${F.formatNumber(result.fov.verticalDeg, 1)}°`;
     byId('frameFovD').textContent = `${F.formatNumber(result.fov.diagonalDeg, 1)}°`;
@@ -404,7 +404,7 @@
     writeMode(mode, defaults);
     updateMode(mode, { save: true });
     lastReset = { mode, snapshot };
-    showToast(`${MODE_LABELS[mode]}已恢复本组默认值。`, {
+    showToast(`${MODE_LABELS[mode]}已恢复默认参数。`, {
       label: '撤销',
       run: () => {
         if (!lastReset || lastReset.mode !== mode) return;
@@ -490,7 +490,7 @@
         copied = false;
       }
     }
-    showToast(copied ? `已复制${MODE_LABELS[mode]}签，去粘贴到拍摄计划里。` : '复制没有成功，请手动选择结果文字。');
+    showToast(copied ? `${MODE_LABELS[mode]}结果已复制。` : '复制没有成功，请手动选择结果文字。');
   }
 
   function init() {

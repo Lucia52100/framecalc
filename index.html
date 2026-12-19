@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; worker-src 'self'">
-  <meta name="description" content="取景尺 Framecalc：给摄影师的离线画幅、景深与减光计算纸。取景范围、视角、超焦距、ND 长曝，一改数就重算。">
-  <meta name="theme-color" content="#0b161d">
-  <meta name="color-scheme" content="dark">
-  <title>取景尺 · Framecalc</title>
+  <meta name="description" content="取景尺 Framecalc 是面向摄影师的离线摄影前期计算工具。根据画幅、焦距和对焦距离估算取景范围、视角与景深，也可换算 ND 长曝快门时间；所有计算在本机完成。">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="color-scheme" content="light">
+  <title>取景尺 Framecalc｜摄影前期取景、景深与 ND 计算</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -38,9 +38,9 @@
   <main>
     <section class="hero" aria-labelledby="pageTitle">
       <div class="hero-copy">
-        <p class="eyebrow"><span>FIELD OPTICS</span> 随身摄影计算纸</p>
-        <h1 id="pageTitle">别等拍完才问，<br><em>画面有多大？</em></h1>
-        <p class="lede">取景、景深、减光，三件按下快门前就该知道的事。改一个数，结果当场重算；没有信号，也照样工作。</p>
+        <p class="eyebrow"><span>FRAMECALC</span>摄影前期计算工具</p>
+        <h1 id="pageTitle">在按下快门前，<br><em>把画面算清楚。</em></h1>
+        <p class="lede">取景尺把画幅、焦距、对焦距离和减光档位，换算成可核对的取景范围、景深区间与长曝快门。它服务于现场构图、焦点控制和曝光决策，不需要上传照片，也不需要网络连接。</p>
         <div class="hero-tags" aria-label="工具特点">
           <span>实时重算</span><span>离线优先</span><span>不上传照片或参数</span>
         </div>
@@ -64,13 +64,13 @@
       <div class="mode-bar">
         <div class="mode-tabs" role="tablist" aria-label="选择计算模式">
           <button class="mode-tab is-active" id="tab-frame" type="button" role="tab" aria-selected="true" aria-controls="panel-frame" data-mode="frame" tabindex="0">
-            <span class="mode-no">01</span><span class="mode-copy"><strong>取景</strong><small>多大 · 多宽</small></span>
+            <span class="mode-no">01</span><span class="mode-copy"><strong>取景</strong><small>范围与视角</small></span>
           </button>
           <button class="mode-tab" id="tab-dof" type="button" role="tab" aria-selected="false" aria-controls="panel-dof" data-mode="dof" tabindex="-1">
-            <span class="mode-no">02</span><span class="mode-copy"><strong>景深</strong><small>清晰到哪里</small></span>
+            <span class="mode-no">02</span><span class="mode-copy"><strong>景深</strong><small>清晰范围</small></span>
           </button>
           <button class="mode-tab" id="tab-nd" type="button" role="tab" aria-selected="false" aria-controls="panel-nd" data-mode="nd" tabindex="-1">
-            <span class="mode-no">03</span><span class="mode-copy"><strong>减光</strong><small>长曝要几秒</small></span>
+            <span class="mode-no">03</span><span class="mode-copy"><strong>减光</strong><small>ND 长曝</small></span>
           </button>
         </div>
         <p class="save-cue" id="saveCue"><span class="pulse-dot" aria-hidden="true"></span><span id="saveCueText">已自动保存在本机</span></p>
@@ -82,8 +82,8 @@
           <form class="input-sheet" id="form-frame" novalidate autocomplete="off">
             <div class="sheet-intro">
               <p class="sheet-kicker">YOUR FRAME <span>/ 01</span></p>
-              <h2>镜头里能装下多少？</h2>
-              <p>选好画幅，填焦距和站位。看看画面四边会落在多远。</p>
+              <h2>估算取景范围</h2>
+              <p>选择画幅，填写焦距与主体距离，得到实际覆盖的宽高，以及水平、垂直和对角视角。</p>
             </div>
 
             <div class="field">
@@ -132,7 +132,7 @@
             </div>
 
             <div class="sheet-actions">
-              <button class="reset-btn" type="button" data-reset="frame"><span aria-hidden="true">↺</span> 恢复本组默认值</button>
+              <button class="reset-btn" type="button" data-reset="frame"><span aria-hidden="true">↺</span> 恢复默认参数</button>
               <span class="live-note">输入时自动计算</span>
             </div>
           </form>
@@ -186,7 +186,7 @@
 
               <p class="result-note">按无限远对焦的直线镜头估算；近摄时的“呼吸”或镜头畸变，可能让实际取景略有出入。</p>
             </div>
-            <button class="copy-btn" type="button" id="frameCopy" data-copy="frame"><span aria-hidden="true">▣</span> 复制这张取景签</button>
+            <button class="copy-btn" type="button" id="frameCopy" data-copy="frame"><span aria-hidden="true">▣</span> 复制取景结果</button>
           </aside>
         </section>
 
@@ -195,8 +195,8 @@
           <form class="input-sheet" id="form-dof" novalidate autocomplete="off">
             <div class="sheet-intro">
               <p class="sheet-kicker">DEPTH OF FIELD <span>/ 02</span></p>
-              <h2>前后到底能清晰到哪？</h2>
-              <p>用焦距、光圈和对焦距离，估出焦平面前后的清晰区间。</p>
+              <h2>估算景深与清晰边界</h2>
+              <p>输入画幅、焦距、光圈与对焦距离，查看近界、远界、景深总长和超焦距。</p>
             </div>
 
             <div class="field">
@@ -249,7 +249,7 @@
             <p class="section-hint">光圈值越小，光圈开得越大；例如 f/2.8 比 f/8 更浅。对焦距离必须大于焦距。</p>
 
             <div class="sheet-actions">
-              <button class="reset-btn" type="button" data-reset="dof"><span aria-hidden="true">↺</span> 恢复本组默认值</button>
+              <button class="reset-btn" type="button" data-reset="dof"><span aria-hidden="true">↺</span> 恢复默认参数</button>
               <span class="live-note">输入时自动计算</span>
             </div>
           </form>
@@ -301,7 +301,7 @@
 
               <p class="result-note">这是薄透镜与 100% 观看下的近似：允许的模糊圆越小，清晰范围越窄。缩图、放印、裁切和观看距离都会改变“看起来清晰”的感受。</p>
             </div>
-            <button class="copy-btn" type="button" id="dofCopy" data-copy="dof"><span aria-hidden="true">▣</span> 复制这张景深签</button>
+            <button class="copy-btn" type="button" id="dofCopy" data-copy="dof"><span aria-hidden="true">▣</span> 复制景深结果</button>
           </aside>
         </section>
 
@@ -310,8 +310,8 @@
           <form class="input-sheet" id="form-nd" novalidate autocomplete="off">
             <div class="sheet-intro">
               <p class="sheet-kicker">ND &amp; LONG EXPOSURE <span>/ 03</span></p>
-              <h2>装上 ND，要曝几秒？</h2>
-              <p>先测好没加滤镜时的快门，再告诉它减光几档。剩下的交给算术。</p>
+              <h2>换算 ND 曝光时间</h2>
+              <p>输入未加滤镜时的实测快门和滤镜减光档位，得到精确曝光时间、相机邻近档位与透光比例。</p>
             </div>
 
             <div class="field">
@@ -338,7 +338,7 @@
             <p class="section-hint">滤镜环上的 ND 编号通常是“透光比例分之一”，不是档位数。不同品牌的标称可能略有偏差，堆叠也会产生色偏，长曝前先试拍一张。</p>
 
             <div class="sheet-actions">
-              <button class="reset-btn" type="button" data-reset="nd"><span aria-hidden="true">↺</span> 恢复本组默认值</button>
+              <button class="reset-btn" type="button" data-reset="nd"><span aria-hidden="true">↺</span> 恢复默认参数</button>
               <span class="live-note">输入时自动计算</span>
             </div>
           </form>
@@ -379,7 +379,7 @@
 
               <p class="result-note">“相机常用档位”只是就近取整，不等于精确曝光。普通相机最长曝光约 30 秒，更久请改用 B 门、快门线或手动计时，并以直方图和高光试拍复核。</p>
             </div>
-            <button class="copy-btn" type="button" id="ndCopy" data-copy="nd"><span aria-hidden="true">▣</span> 复制这张长曝签</button>
+            <button class="copy-btn" type="button" id="ndCopy" data-copy="nd"><span aria-hidden="true">▣</span> 复制长曝结果</button>
           </aside>
         </section>
       </div>
@@ -390,7 +390,7 @@
 
   <footer class="site-footer">
     <div class="footer-brand"><span>取景尺</span><span>FRAMECALC</span></div>
-    <p>把拍摄前的算术，留在拍摄前。</p>
+    <p>取景、景深与 ND 曝光，在开拍前算清楚。</p>
     <div class="footer-links">
       <a href="docs/GUIDE.html">公式、假设与边界</a>
       <a href="https://github.com/Lucia52100/framecalc" target="_blank" rel="noopener noreferrer">源代码 ↗</a>

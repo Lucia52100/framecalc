@@ -17,6 +17,7 @@
   --num: "Bahnschrift", "DIN Alternate", "Arial Narrow", "Segoe UI", sans-serif;
   --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
 }
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; min-width: 320px; color: var(--ink); background: var(--paper); font-family: var(--sans); line-height: 1.8; -webkit-font-smoothing: antialiased; }
@@ -179,3 +180,26 @@ tbody tr:nth-child(odd) { background: rgba(231, 223, 208, .32); }
   html { scroll-behavior: auto; }
   * { transition-duration: .01ms !important; }
 }
+
+/* Anthropic-inspired reading theme: warm paper, charcoal ink, terracotta notes. */
+@font-face{font-family:"Noto Sans SC";src:url("../assets/fonts/noto-sans-sc.woff2") format("woff2");font-display:swap;font-weight:100 900;font-style:normal;}
+@font-face{font-family:"Noto Serif SC";src:url("../assets/fonts/noto-serif-sc.woff2") format("woff2");font-display:swap;font-weight:200 900;font-style:normal;}
+:root{--night:#171614;--night-soft:#282521;--paper:#faf9f5;--paper-bright:#fffdf8;--ink:#141413;--soft:#44413b;--muted:#716d62;--line:#dedad0;--amber:#d97757;--amber-deep:#aa4e30;--mint:#e4c7b8;--mint-deep:#8b604e;--sans:"Noto Sans SC","Microsoft YaHei UI",sans-serif;--display:"Noto Serif SC","Songti SC",Georgia,serif;--num:"Noto Sans SC","Microsoft YaHei UI",sans-serif;}
+body{background:radial-gradient(840px 420px at 88% -6%,rgba(217,119,87,.11),transparent 68%),var(--paper);}
+.skip-link{color:var(--paper);}
+.guide-header{border-bottom:1px solid var(--line);}
+.back-link{color:var(--ink);}
+.back-link span{color:var(--amber-deep);}
+.back-link:hover{color:var(--amber-deep);}
+.header-stamp{color:var(--muted);}
+.manual-cover{background:radial-gradient(circle at 86% 25%,rgba(217,119,87,.24),transparent 27rem),radial-gradient(circle at 5% 100%,rgba(190,151,126,.12),transparent 27rem),var(--night);}
+.manual-cover::before{border-color:rgba(236,174,150,.18);box-shadow:0 0 0 35px rgba(236,174,150,.035),0 0 0 88px rgba(236,174,150,.018);}
+.cover-kicker{color:#dfc8b8;}
+.cover-lede{color:#d5c3b4;}
+.cover-card{color:#f5e8dc;background:rgba(29,26,22,.8);border-color:rgba(236,174,150,.24);}
+.cover-card-top span:last-child,.cover-card dd small,.cover-card>p{color:#cbb6a5;}
+.chapter-no{color:#fff8ef;}
+.basis-icon{color:var(--amber-deep);background:#f7e6dc;}
+.compact-list li::before{background:var(--amber);}
+.formula p{color:#f1e8dc;}
+@media(max-width:700px){.guide-header{flex-wrap:wrap;gap:10px;}}

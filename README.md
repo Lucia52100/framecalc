@@ -1,12 +1,12 @@
 # 取景尺 Framecalc
 
-> 别等拍完才问，画面有多大？
+> 在按下快门前，把取景范围、景深与曝光时间算清楚。
 
-**取景、景深、减光，三件按下快门前就该知道的事。** 取景尺是一个离线优先、只在浏览器本机计算的随身摄影计算纸：改一个数，当场重算，并把估算口径、假设和边界一起放在手边。
+**取景、景深、减光，为摄影前期提供可复核的计算依据。** 取景尺是一款离线优先、只在浏览器本机运行的摄影计算工具：修改任一参数即可重新估算，并在结果旁展示计算口径、假设与适用边界。
 
 [打开在线版](https://lucia52100.github.io/framecalc/) · [查看公式与边界](https://lucia52100.github.io/framecalc/docs/GUIDE.html) · [下载 v1.0.0](https://github.com/Lucia52100/framecalc/releases/tag/v1.0.0)
 
-![取景尺 Framecalc 桌面端景深计算台：深墨蓝底、暖纸色输入盘与罗盘式镜头图案](docs/screenshots/hero-desktop.png)
+![取景尺 Framecalc 桌面端界面：暖象牙纸底、陶土色镜头图示与墨色景深结果卡](docs/screenshots/framecalc-desktop.png)
 
 ## 能算什么
 
@@ -36,11 +36,11 @@
 
 ## 界面预览
 
-| 取景 · 桌面端 | 减光 · 桌面端 |
+| 桌面端 · 完整工作台 | 手机端 |
 | --- | --- |
-| ![取景计算台与取景范围示意](docs/screenshots/frame-desktop.png) | ![ND1000 减光长曝计算台](docs/screenshots/long-exposure-desktop.png) |
+| ![取景尺桌面端：标题区、取景范围示意与三组计算公式入口](docs/screenshots/framecalc-desktop.png) | ![取景尺手机端：单列排版的标题区、取景范围示意与计算公式入口](docs/screenshots/framecalc-mobile.png) |
 
-手机端把三张计算盘和结果卡排为单列；计算盘为暖纸色，结果区为深墨色，重要数字用琥珀色强调。更多截图在 [docs/screenshots](docs/screenshots)。
+手机端把输入面板与结果卡排为单列；界面采用暖象牙纸、墨色结果卡与陶土色强调，重要数值保持清晰可读。完整指南延续同一套视觉语言，见[指南界面](docs/screenshots/guide-desktop.png)。
 
 ## 为什么值得放在手边
 
@@ -103,7 +103,7 @@ npm run package      # 生成带 SHA-256 清单的发布目录与 ZIP
 ```text
 framecalc/
 ├─ index.html                 # 单页应用：取景 / 景深 / 减光计算盘与结果
-├─ styles.css                 # 深墨蓝 × 暖纸色界面、响应式布局、动效降级
+├─ styles.css                 # 暖象牙纸 × 墨色结果卡界面、响应式布局、动效降级
 ├─ src/
 │  ├─ calc.js                 # 纯函数公式、校验与格式化（UMD，无 I/O）
 │  └─ app.js                  # DOM、实时计算、本地存储、剪贴板、SW 注册

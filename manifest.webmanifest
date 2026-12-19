@@ -1,7 +1,7 @@
 {
   "name": "取景尺 · Framecalc",
   "short_name": "取景尺",
-  "description": "给摄影师的离线取景、景深与 ND 长曝计算纸。",
+  "description": "取景、景深与 ND 长曝的离线摄影前期计算工具。",
   "lang": "zh-CN",
   "dir": "ltr",
   "start_url": "./",
