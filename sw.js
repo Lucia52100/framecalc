@@ -1,13 +1,12 @@
 /* 取景尺 Framecalc offline shell. Same-origin static assets only. */
 'use strict';
 
-const CACHE = 'framecalc-v1.0.0-r2';
+const CACHE = 'framecalc-v1.1.0-r1';
 const CORE = [
   './',
   './index.html',
   './styles.css',
   './assets/fonts/noto-sans-sc.woff2',
-  './assets/fonts/noto-serif-sc.woff2',
   './src/calc.js',
   './src/app.js',
   './manifest.webmanifest',
@@ -16,6 +15,7 @@ const CORE = [
   './assets/icon-512.png',
   './assets/apple-touch-icon.png',
   './docs/GUIDE.html',
+  './docs/guide.css',
 ];
 
 self.addEventListener('install', (event) => {
@@ -29,7 +29,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(keys.filter((key) => key.startsWith('framecalc-') && key !== CACHE).map((key) => caches.delete(key))))
       .then(() => self.clients.claim()),
   );
 });

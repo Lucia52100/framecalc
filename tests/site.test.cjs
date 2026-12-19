@@ -4,6 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
 const read = (relative) => fs.readFileSync(path.join(root, relative), 'utf8');
@@ -53,7 +54,7 @@ test('calculator module is pure and app code contains no data exfiltration APIs'
 
 test('PWA manifest, icons and offline shell are complete and same-origin', () => {
   const manifest = JSON.parse(read('manifest.webmanifest'));
-  assert.equal(manifest.name, '取景尺 · Framecalc');
+  assert.equal(manifest.name, '取景尺 Framecalc');
   assert.equal(manifest.short_name, '取景尺');
   assert.equal(manifest.start_url, './');
   assert.equal(manifest.scope, './');
@@ -62,7 +63,7 @@ test('PWA manifest, icons and offline shell are complete and same-origin', () =>
     assert.ok(!/^https?:/i.test(icon.src));
     assert.ok(fs.existsSync(path.join(root, icon.src)), `missing manifest icon: ${icon.src}`);
   }
-  assert.match(sw, /const CACHE = 'framecalc-v1\.0\.0'/);
+  assert.match(sw, /const CACHE = 'framecalc-v1\.1\.0-r1'/);
   const core = [...sw.matchAll(/^\s*'([^']+)',$/gm)].map((match) => match[1]);
   assert.ok(core.length >= 10, 'core cache list present');
   for (const ref of core) {
@@ -80,4 +81,32 @@ test('delivery files are present and no unreplaced placeholders remain', () => {
     assert.doesNotMatch(read(file), /TODO|coming soon|待上线|施工中/, `unfinished placeholder in ${file}`);
   }
   assert.match(read('src/app.js'), /framecalc:v1/, 'documented localStorage key is used');
+});
+
+test('service worker activation replaces its own caches without erasing other same-origin caches', async () => {
+  const listeners = new Map();
+  const deleted = [];
+  let claims = 0;
+  const existing = ['framecalc-v1.1.0-r0', 'framecalc-v1.1.0-r1', 'another-app-assets'];
+  const sandbox = {
+    URL,
+    Response,
+    self: {
+      location: { origin: 'https://tools.example' },
+      addEventListener: (name, callback) => listeners.set(name, callback),
+      skipWaiting: () => Promise.resolve(),
+      clients: { claim: () => { claims += 1; return Promise.resolve(); } },
+    },
+    caches: {
+      keys: () => Promise.resolve([...existing]),
+      delete: (key) => { deleted.push(key); return Promise.resolve(true); },
+      open: () => Promise.reject(new Error('not needed for activation')),
+    },
+  };
+  vm.runInNewContext(sw, sandbox, { filename: 'sw.js' });
+  let activation;
+  listeners.get('activate')({ waitUntil: (promise) => { activation = promise; } });
+  await activation;
+  assert.deepEqual(deleted, ['framecalc-v1.1.0-r0']);
+  assert.equal(claims, 1);
 });

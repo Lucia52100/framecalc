@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; worker-src 'self'">
-  <meta name="description" content="取景尺 Framecalc 是面向摄影师的离线摄影前期计算工具。根据画幅、焦距和对焦距离估算取景范围、视角与景深，也可换算 ND 长曝快门时间；所有计算在本机完成。">
-  <meta name="theme-color" content="#faf9f5">
-  <meta name="color-scheme" content="light">
-  <title>取景尺 Framecalc｜摄影前期取景、景深与 ND 计算</title>
+  <meta name="description" content="取景尺 Framecalc 是离线的摄影前期计算台：按画幅、焦距与距离计算取景覆盖和视角，按光圈与对焦距离估算景深范围，并按 ND 减光档位换算长曝快门时间。">
+  <meta name="theme-color" content="#090d10">
+  <meta name="color-scheme" content="dark">
+  <title>取景尺 Framecalc｜取景、景深与 ND 长曝计算台</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -17,73 +17,60 @@
 </head>
 <body>
   <a class="skip-link" href="#calculator">跳到计算台</a>
-  <div class="page-grain" aria-hidden="true"></div>
 
-  <header class="site-header">
+  <header class="instrument-mast">
     <a class="brand" href="./" aria-label="取景尺 Framecalc 首页">
-      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-        <rect x="2" y="2" width="44" height="44" rx="15" fill="currentColor"/>
-        <path d="M13 18V13h5M30 13h5v5M35 30v5h-5M18 35h-5v-5" fill="none" stroke="#0b161d" stroke-width="2.4" stroke-linecap="round"/>
-        <circle cx="24" cy="24" r="7.5" fill="none" stroke="#0b161d" stroke-width="2"/>
-        <path d="M24 13v6M24 29v6M13 24h6M29 24h6" stroke="#0b161d" stroke-width="1.5" stroke-linecap="round"/>
+      <svg class="brand-reticle" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="37" height="37" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="20" cy="20" r="10.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="20" cy="20" r="3.2" fill="none" stroke="#ff6b2c" stroke-width="1.4"/>
+        <path d="M20 4v8M20 28v8M4 20h8M28 20h8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M35 5l-4 4M5 5l4 4M35 35l-4-4M5 35l4-4" fill="none" stroke="currentColor" stroke-width="1"/>
       </svg>
-      <span class="brand-words"><span class="brand-name">取景尺</span><span class="brand-latin">FRAMECALC · FIELD NOTES</span></span>
+      <span class="brand-words"><span class="brand-name">取景尺</span><span class="brand-latin">FRAMECALC / FIELD OPTICS</span></span>
     </a>
-    <nav class="header-links" aria-label="页面导航">
+    <p class="mast-copy">拍摄前的光学测量工作台：核对取景覆盖、清晰范围与 ND 减光后的快门时间，离线可用。</p>
+    <nav class="mast-actions" aria-label="工具与文档">
       <span class="offline-cue"><i aria-hidden="true"></i>离线可用</span>
+      <button class="intro-trigger" id="introTrigger" type="button" aria-haspopup="dialog" aria-controls="toolIntro"><span class="trigger-mark" aria-hidden="true">i</span>工具介绍</button>
       <a class="doc-link" href="docs/GUIDE.html">公式与边界 <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
-  <main>
-    <section class="hero" aria-labelledby="pageTitle">
-      <div class="hero-copy">
-        <p class="eyebrow"><span>FRAMECALC</span>摄影前期计算工具</p>
-        <h1 id="pageTitle">在按下快门前，<br><em>把画面算清楚。</em></h1>
-        <p class="lede">取景尺把画幅、焦距、对焦距离和减光档位，换算成可核对的取景范围、景深区间与长曝快门。它服务于现场构图、焦点控制和曝光决策，不需要上传照片，也不需要网络连接。</p>
-        <div class="hero-tags" aria-label="工具特点">
-          <span>实时重算</span><span>离线优先</span><span>不上传照片或参数</span>
+  <main id="main-content">
+    <section class="workbench" id="calculator" aria-labelledby="workbenchTitle">
+      <header class="console-head">
+        <div class="head-meta">
+          <p class="console-kicker">FRAMECALC / OPTICAL WORKBENCH</p>
+          <p class="save-cue" id="saveCue"><i class="pulse-dot" aria-hidden="true"></i><span id="saveCueText">已自动保存在本机</span></p>
         </div>
-      </div>
-      <div class="lens-plate" aria-hidden="true">
-        <div class="lens-ticks"></div>
-        <div class="lens-ring lens-ring--outer"></div>
-        <div class="lens-ring lens-ring--middle"></div>
-        <div class="lens-ring lens-ring--inner"></div>
-        <div class="lens-cross lens-cross--h"></div>
-        <div class="lens-cross lens-cross--v"></div>
-        <span class="lens-mark lens-mark--top">∞</span>
-        <span class="lens-mark lens-mark--left">f / 2.8</span>
-        <span class="lens-mark lens-mark--right">50</span>
-        <span class="lens-mark lens-mark--bottom">FOCUS · m</span>
-        <span class="lens-dot"></span>
-      </div>
-    </section>
+        <h1 id="workbenchTitle">取景、景深与 ND 长曝计算台</h1>
+        <p class="console-caption">选择测量模式并填写参数；结果随每次输入立即重算，不离开这台设备。</p>
+      </header>
 
-    <section class="workbench" id="calculator" aria-label="取景尺摄影计算台">
-      <div class="mode-bar">
-        <div class="mode-tabs" role="tablist" aria-label="选择计算模式">
+      <aside class="mode-rail" aria-label="测量模式">
+        <p class="rail-label"><span>MEASURE / 01–03</span><span>选择模式</span></p>
+        <div class="mode-tabs" role="tablist" aria-label="测量模式">
           <button class="mode-tab is-active" id="tab-frame" type="button" role="tab" aria-selected="true" aria-controls="panel-frame" data-mode="frame" tabindex="0">
-            <span class="mode-no">01</span><span class="mode-copy"><strong>取景</strong><small>范围与视角</small></span>
+            <span class="mode-no">01</span><span class="mode-copy"><strong>取景范围</strong><small>覆盖尺寸 · 视角 · 等效焦距</small></span>
           </button>
           <button class="mode-tab" id="tab-dof" type="button" role="tab" aria-selected="false" aria-controls="panel-dof" data-mode="dof" tabindex="-1">
-            <span class="mode-no">02</span><span class="mode-copy"><strong>景深</strong><small>清晰范围</small></span>
+            <span class="mode-no">02</span><span class="mode-copy"><strong>景深范围</strong><small>近界 · 远界 · 超焦距</small></span>
           </button>
           <button class="mode-tab" id="tab-nd" type="button" role="tab" aria-selected="false" aria-controls="panel-nd" data-mode="nd" tabindex="-1">
-            <span class="mode-no">03</span><span class="mode-copy"><strong>减光</strong><small>ND 长曝</small></span>
+            <span class="mode-no">03</span><span class="mode-copy"><strong>ND 长曝</strong><small>减光档位 · 快门时间</small></span>
           </button>
         </div>
-        <p class="save-cue" id="saveCue"><span class="pulse-dot" aria-hidden="true"></span><span id="saveCueText">已自动保存在本机</span></p>
-      </div>
+      </aside>
 
       <div class="panels">
         <!-- 01 · FRAME -->
         <section class="mode-panel" id="panel-frame" role="tabpanel" aria-labelledby="tab-frame" data-panel="frame" tabindex="0">
           <form class="input-sheet" id="form-frame" novalidate autocomplete="off">
-            <div class="sheet-intro">
-              <p class="sheet-kicker">YOUR FRAME <span>/ 01</span></p>
-              <h2>估算取景范围</h2>
-              <p>选择画幅，填写焦距与主体距离，得到实际覆盖的宽高，以及水平、垂直和对角视角。</p>
+            <div class="form-head">
+              <p class="form-kicker">01 / FRAME GEOMETRY</p>
+              <h2>取景范围与视角</h2>
+              <p class="form-lead">选择画幅，填写镜头焦距与到主体的距离。结果给出覆盖宽高、三个视角、等效焦距、裁切系数与面积。</p>
             </div>
 
             <div class="field">
@@ -99,7 +86,7 @@
                   <option value="custom">自定义画幅…</option>
                 </select>
               </div>
-              <p class="field-hint" id="frameSensorHint">等效焦距按对角线裁切系数换算。只换画幅时，视角也会变。</p>
+              <p class="field-hint" id="frameSensorHint">等效焦距按对角线裁切系数换算；只改变画幅时，视角与覆盖范围会随之改变。</p>
               <p class="field-error" id="frameSensorError" data-error-for="sensor"></p>
             </div>
 
@@ -120,83 +107,86 @@
               <div class="field">
                 <label for="frameFocal">镜头焦距</label>
                 <div class="control"><input id="frameFocal" name="focalMm" type="text" inputmode="decimal" value="35" aria-describedby="frameFocalHint frameFocalError"><span class="unit">mm</span></div>
-                <p class="field-hint" id="frameFocalHint">35 mm 是视角，不是随身镜头的长度。</p>
+                <p class="field-hint" id="frameFocalHint">35 mm 是镜头的光学焦距，数值越小视角越宽。</p>
                 <p class="field-error" id="frameFocalError" data-error-for="focalMm"></p>
               </div>
               <div class="field">
-                <label for="frameDistance">离主体多远</label>
+                <label for="frameDistance">相机到主体的距离</label>
                 <div class="control"><input id="frameDistance" name="distanceM" type="text" inputmode="decimal" value="5" aria-describedby="frameDistanceHint frameDistanceError"><span class="unit">m</span></div>
-                <p class="field-hint" id="frameDistanceHint">从相机位置到主体的距离。</p>
+                <p class="field-hint" id="frameDistanceHint">从相机位置量到被摄主体的距离。</p>
                 <p class="field-error" id="frameDistanceError" data-error-for="distanceM"></p>
               </div>
             </div>
 
             <div class="sheet-actions">
               <button class="reset-btn" type="button" data-reset="frame"><span aria-hidden="true">↺</span> 恢复默认参数</button>
-              <span class="live-note">输入时自动计算</span>
+              <span class="live-note">输入时自动重算</span>
             </div>
           </form>
 
           <aside class="result-card result-card--frame" aria-label="取景计算结果">
             <div class="result-top">
-              <span class="result-tag">FRAME / RESULT</span>
-              <span class="result-status" id="frameStatus">实时重算</span>
+              <div class="result-ident"><span class="result-tag">FRAME / RESULT</span><span class="result-status" id="frameStatus">实时重算</span></div>
+              <button class="copy-btn" type="button" id="frameCopy" data-copy="frame"><svg class="copy-glyph" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 5.5v-3h-8v8h3"/></svg><span>复制取景结果</span></button>
             </div>
             <div class="invalid-box" id="frameInvalid" hidden>
-              <p class="invalid-kicker">CHECK YOUR INPUTS</p>
-              <h3>这几个数还算不出画面</h3>
+              <p class="invalid-kicker">INPUT OUT OF RANGE</p>
+              <h3>当前输入无法计算取景范围</h3>
               <ul id="frameErrorSummary"></ul>
-              <p>改好左边标红的输入框，结果会自动回来。</p>
+              <p>请按左侧标红的字段提示修正输入，结果会立即恢复。</p>
             </div>
             <div id="frameResult">
               <div class="readout">
-                <p class="result-context" id="frameContext">在 5 m 处 · 全画幅 36 × 24 mm</p>
-                <h3 class="result-headline" id="frameHeadline">能装下 5.14 × 3.43 m</h3>
-                <p class="result-deck" id="frameDeck">横着能站下一辆小巴，竖着大约是一层半楼高。</p>
+                <p class="result-context" id="frameContext">5 m 处 · 全画幅 · 36 × 24 mm</p>
+                <h3 class="result-headline" id="frameHeadline">画面覆盖 5.14 × 3.43 m</h3>
+                <p class="result-deck" id="frameDeck">以画面中心为基准：左右各延伸 2.57 m，上下各延伸 1.71 m。</p>
               </div>
 
               <div class="viewfinder" role="img" aria-label="取景画幅比例示意" id="frameViewfinder">
-                <div class="vf-topline"><span>VIEWFINDER</span><span id="frameAspectLabel">3 : 2</span></div>
-                <svg class="vf-svg" viewBox="0 0 420 190" aria-hidden="true">
+                <div class="vf-topline"><span>VIEWFINDER / FRAME</span><span id="frameAspectLabel">3 : 2</span></div>
+                <svg class="vf-svg" viewBox="0 0 300 120" aria-hidden="true">
                   <defs>
-                    <pattern id="vfGrid" width="42" height="38" patternUnits="userSpaceOnUse">
-                      <path d="M42 0H0V38" fill="none" stroke="rgba(246,240,229,.12)" stroke-width="1"/>
+                    <pattern id="vfGrid" width="30" height="24" patternUnits="userSpaceOnUse">
+                      <path d="M30 0H0V24" fill="none" stroke="rgba(207,231,226,.11)" stroke-width="0.8"/>
                     </pattern>
                   </defs>
-                  <rect x="0" y="0" width="420" height="190" fill="url(#vfGrid)"/>
-                  <path d="M104 52v-16h22M316 36h22v16M338 138v16h-22M104 154h22" fill="none" stroke="#ffb85a" stroke-width="2" stroke-linecap="round" opacity=".78"/>
-                  <rect id="frameViewRect" x="104" y="58" width="212" height="76" rx="4" fill="rgba(158,218,203,.09)" stroke="#9edacb" stroke-width="2"/>
-                  <circle cx="210" cy="96" r="4" fill="#ffb85a"/>
-                  <path d="M195 96h-10M235 96h-10M210 81v-10M210 121v-10" stroke="#ffb85a" stroke-width="1.5" stroke-linecap="round"/>
+                  <rect x="0" y="0" width="300" height="120" fill="url(#vfGrid)"/>
+                  <path d="M22 32V22h20M258 22h20v10M278 88v10h-20M42 98H22V88" fill="none" stroke="#63f5ad" stroke-width="1.4" opacity=".75"/>
+                  <path d="M102 9h12M108 5v8M186 9h12M192 5v8" fill="none" stroke="#ff6b2c" stroke-width="1.2" opacity=".85"/>
+                  <rect id="frameViewRect" x="78" y="12" width="144" height="96" fill="rgba(99,245,173,.06)" stroke="#63f5ad" stroke-width="1.5"/>
+                  <g fill="none" stroke="#ff6b2c" stroke-width="1.2">
+                    <circle cx="150" cy="60" r="15" opacity=".55"/>
+                    <path d="M150 37v9M150 74v9M127 60h9M164 60h9"/>
+                  </g>
+                  <circle cx="150" cy="60" r="2.4" fill="#ff6b2c"/>
                 </svg>
                 <div class="vf-bottomline"><span id="frameVfWidth">宽 5.14 m</span><span id="frameVfHeight">高 3.43 m</span></div>
               </div>
 
               <div class="metric-grid metric-grid--three">
-                <div class="metric"><span>水平视角</span><strong id="frameFovH">54.4°</strong><small>从左到右</small></div>
-                <div class="metric"><span>垂直视角</span><strong id="frameFovV">37.8°</strong><small>从上到下</small></div>
-                <div class="metric"><span>对角视角</span><strong id="frameFovD">63.4°</strong><small>从角到角</small></div>
+                <div class="metric"><span>水平视角</span><strong id="frameFovH">54.4°</strong><small>画面左右</small></div>
+                <div class="metric"><span>垂直视角</span><strong id="frameFovV">37.8°</strong><small>画面上下</small></div>
+                <div class="metric"><span>对角视角</span><strong id="frameFovD">63.4°</strong><small>画面对角</small></div>
               </div>
 
               <dl class="secondary-list">
                 <div><dt>全画幅等效焦距</dt><dd id="frameEquiv">35 mm</dd></div>
-                <div><dt>对角线裁切系数</dt><dd id="frameCrop">1.00 ×</dd></div>
+                <div><dt>对角线裁切系数</dt><dd id="frameCrop">1 ×</dd></div>
                 <div><dt>画面覆盖面积</dt><dd id="frameArea">17.63 m²</dd></div>
               </dl>
 
-              <p class="result-note">按无限远对焦的直线镜头估算；近摄时的“呼吸”或镜头畸变，可能让实际取景略有出入。</p>
+              <p class="result-note">估算口径：按无限远对焦的直线镜头计算；近摄呼吸、镜头畸变、倾斜移轴与裁切模式不在模型内。</p>
             </div>
-            <button class="copy-btn" type="button" id="frameCopy" data-copy="frame"><span aria-hidden="true">▣</span> 复制取景结果</button>
           </aside>
         </section>
 
         <!-- 02 · DEPTH OF FIELD -->
         <section class="mode-panel" id="panel-dof" role="tabpanel" aria-labelledby="tab-dof" data-panel="dof" tabindex="0" hidden>
           <form class="input-sheet" id="form-dof" novalidate autocomplete="off">
-            <div class="sheet-intro">
-              <p class="sheet-kicker">DEPTH OF FIELD <span>/ 02</span></p>
-              <h2>估算景深与清晰边界</h2>
-              <p>输入画幅、焦距、光圈与对焦距离，查看近界、远界、景深总长和超焦距。</p>
+            <div class="form-head">
+              <p class="form-kicker">02 / DEPTH OF FIELD</p>
+              <h2>景深边界与超焦距</h2>
+              <p class="form-lead">输入画幅、焦距、光圈与对焦距离，查看清晰范围的近界、远界、景深总长、超焦距与容许弥散圆。</p>
             </div>
 
             <div class="field">
@@ -212,7 +202,7 @@
                   <option value="custom">自定义画幅…</option>
                 </select>
               </div>
-              <p class="field-hint" id="dofSensorHint">容许弥散圆取传感器对角线 ÷ 1500；这不是传感器固有的“景深值”。</p>
+              <p class="field-hint" id="dofSensorHint">容许弥散圆取传感器对角线 ÷ 1500，是几何模型的观看约定。</p>
               <p class="field-error" id="dofSensorError" data-error-for="sensor"></p>
             </div>
 
@@ -246,24 +236,24 @@
                 <p class="field-error" id="dofDistanceError" data-error-for="distanceM"></p>
               </div>
             </div>
-            <p class="section-hint">光圈值越小，光圈开得越大；例如 f/2.8 比 f/8 更浅。对焦距离必须大于焦距。</p>
+            <p class="section-hint">光圈值越小，实际光圈开得越大，清晰范围通常越窄。对焦距离必须大于镜头焦距。</p>
 
             <div class="sheet-actions">
               <button class="reset-btn" type="button" data-reset="dof"><span aria-hidden="true">↺</span> 恢复默认参数</button>
-              <span class="live-note">输入时自动计算</span>
+              <span class="live-note">输入时自动重算</span>
             </div>
           </form>
 
           <aside class="result-card result-card--dof" aria-label="景深计算结果">
             <div class="result-top">
-              <span class="result-tag">DOF / RESULT</span>
-              <span class="result-status" id="dofStatus">实时重算</span>
+              <div class="result-ident"><span class="result-tag">DOF / RESULT</span><span class="result-status" id="dofStatus">实时重算</span></div>
+              <button class="copy-btn" type="button" id="dofCopy" data-copy="dof"><svg class="copy-glyph" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 5.5v-3h-8v8h3"/></svg><span>复制景深结果</span></button>
             </div>
             <div class="invalid-box" id="dofInvalid" hidden>
-              <p class="invalid-kicker">CHECK YOUR INPUTS</p>
-              <h3>这组参数算不出合理景深</h3>
+              <p class="invalid-kicker">INPUT OUT OF RANGE</p>
+              <h3>当前输入无法计算景深边界</h3>
               <ul id="dofErrorSummary"></ul>
-              <p>改好左边标红的输入框，结果会自动回来。</p>
+              <p>请按左侧标红的字段提示修正输入，结果会立即恢复。</p>
             </div>
             <div id="dofResult">
               <div class="readout">
@@ -272,87 +262,93 @@
                 <p class="result-deck" id="dofDeck">焦点前约 26.1 cm，焦点后约 31.6 cm。</p>
               </div>
 
-              <div class="dof-visual" aria-hidden="true">
-                <div class="dof-labels"><span>近</span><span>焦点</span><span>远</span></div>
-                <svg class="dof-svg" viewBox="0 0 420 90" preserveAspectRatio="xMidYMid meet">
-                  <rect x="0" y="0" width="420" height="90" rx="16" fill="rgba(3,14,20,.45)"/>
-                  <line x1="28" y1="44" x2="392" y2="44" stroke="rgba(246,240,229,.24)" stroke-width="2" stroke-linecap="round"/>
-                  <rect id="dofZoneRect" x="110" y="36" width="200" height="16" rx="8" fill="rgba(158,218,203,.3)" stroke="#9edacb" stroke-width="1.5"/>
-                  <path id="dofFarArrow" d="M392 44l-10-7v14z" fill="#9edacb" hidden/>
-                  <line id="dofFocusLine" x1="210" y1="22" x2="210" y2="68" stroke="#ffb85a" stroke-width="2" stroke-linecap="round"/>
-                  <circle id="dofFocusDot" cx="210" cy="44" r="5" fill="#ffb85a" stroke="#102832" stroke-width="2"/>
-                  <circle id="dofNearDot" cx="110" cy="44" r="3.5" fill="#9edacb"/>
-                  <circle id="dofFarDot" cx="310" cy="44" r="3.5" fill="#9edacb"/>
+              <div class="dof-visual" role="img" aria-label="从近界经焦点到远界的景深范围示意">
+                <div class="dof-labels"><span>近界 NEAR</span><span>焦点 FOCUS</span><span>远界 FAR</span></div>
+                <svg class="dof-svg" viewBox="0 0 420 90" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                  <defs>
+                    <pattern id="dofGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                      <path d="M20 0H0V20" fill="none" stroke="rgba(207,231,226,.08)" stroke-width="0.8"/>
+                    </pattern>
+                  </defs>
+                  <rect x="0" y="0" width="420" height="90" fill="rgba(8,14,17,.72)"/>
+                  <rect x="0" y="0" width="420" height="90" fill="url(#dofGrid)"/>
+                  <path d="M28 58v8M42 62v4M56 58v8M70 62v4M84 58v8M98 62v4M112 58v8M126 62v4M140 58v8M154 62v4M168 58v8M182 62v4M196 58v8M210 62v4M224 58v8M238 62v4M252 58v8M266 62v4M280 58v8M294 62v4M308 58v8M322 62v4M336 58v8M350 62v4M364 58v8M378 62v4M392 58v8" fill="none" stroke="rgba(207,231,226,.24)" stroke-width="1"/>
+                  <line x1="28" y1="44" x2="392" y2="44" stroke="rgba(207,231,226,.28)" stroke-width="1.2"/>
+                  <rect id="dofZoneRect" x="110" y="35" width="200" height="18" rx="1" fill="rgba(99,245,173,.18)" stroke="#63f5ad" stroke-width="1.2"/>
+                  <path id="dofFarArrow" d="M392 44l-11-7v14z" fill="#63f5ad" hidden/>
+                  <line id="dofFocusLine" x1="210" y1="18" x2="210" y2="68" stroke="#ff6b2c" stroke-width="1.6"/>
+                  <circle id="dofFocusDot" cx="210" cy="44" r="4.5" fill="#ff6b2c" stroke="#090d10" stroke-width="1.5"/>
+                  <circle id="dofNearDot" cx="110" cy="44" r="3" fill="#63f5ad"/>
+                  <circle id="dofFarDot" cx="310" cy="44" r="3" fill="#63f5ad"/>
                 </svg>
               </div>
 
               <div class="metric-grid metric-grid--three">
-                <div class="metric"><span>近界</span><strong id="dofNear">2.74 m</strong><small>开始清晰</small></div>
-                <div class="metric"><span>远界</span><strong id="dofFar">3.32 m</strong><small>过后渐虚</small></div>
-                <div class="metric"><span>景深总长</span><strong id="dofTotal">57.7 cm</strong><small>远界 − 近界</small></div>
+                <div class="metric"><span>近界</span><strong id="dofNear">2.74 m</strong><small>开始进入清晰范围</small></div>
+                <div class="metric"><span>远界</span><strong id="dofFar">3.32 m</strong><small>超过后逐渐失焦</small></div>
+                <div class="metric"><span>景深总长</span><strong id="dofTotal">57.7 cm</strong><small>远界减近界</small></div>
               </div>
 
               <dl class="secondary-list secondary-list--wrap">
-                <div><dt>超焦距</dt><dd id="dofHyper">31.00 m</dd></div>
+                <div><dt>超焦距</dt><dd id="dofHyper">31 m</dd></div>
                 <div><dt>容许弥散圆</dt><dd id="dofCoc">0.0288 mm</dd></div>
                 <div><dt>放大倍率</dt><dd id="dofMag">1 : 59</dd></div>
-                <div><dt>对焦距离</dt><dd id="dofFocus">3.00 m</dd></div>
+                <div><dt>对焦距离</dt><dd id="dofFocus">3 m</dd></div>
               </dl>
 
-              <p class="result-note">这是薄透镜与 100% 观看下的近似：允许的模糊圆越小，清晰范围越窄。缩图、放印、裁切和观看距离都会改变“看起来清晰”的感受。</p>
+              <p class="result-note">估算口径：薄透镜近似，以 100% 观看为参照。缩图、放印、裁切与观看距离都会改变清晰观感；近摄或对大光圈镜头做精确计算时，请以试拍为准。</p>
             </div>
-            <button class="copy-btn" type="button" id="dofCopy" data-copy="dof"><span aria-hidden="true">▣</span> 复制景深结果</button>
           </aside>
         </section>
 
         <!-- 03 · ND -->
         <section class="mode-panel" id="panel-nd" role="tabpanel" aria-labelledby="tab-nd" data-panel="nd" tabindex="0" hidden>
           <form class="input-sheet" id="form-nd" novalidate autocomplete="off">
-            <div class="sheet-intro">
-              <p class="sheet-kicker">ND &amp; LONG EXPOSURE <span>/ 03</span></p>
-              <h2>换算 ND 曝光时间</h2>
-              <p>输入未加滤镜时的实测快门和滤镜减光档位，得到精确曝光时间、相机邻近档位与透光比例。</p>
+            <div class="form-head">
+              <p class="form-kicker">03 / ND LONG EXPOSURE</p>
+              <h2>ND 减光与长曝快门</h2>
+              <p class="form-lead">填写未加滤镜时的基准快门与滤镜总减光档位，得到建议曝光、精确秒数、相机邻近档位与透光比例。</p>
             </div>
 
             <div class="field">
               <label for="ndBase">基准快门 · 未加 ND</label>
               <div class="control control--roomy"><input id="ndBase" name="baseShutter" type="text" inputmode="text" value="1/125" spellcheck="false" aria-describedby="ndBaseHint ndBaseError"><span class="unit">秒</span></div>
-              <p class="field-hint" id="ndBaseHint">可以写 <code>1/125</code>、<code>0.5</code>、<code>2s</code> 或 <code>2秒</code>。范围：1/8000–3600 秒。</p>
+              <p class="field-hint" id="ndBaseHint">可写 <code>1/125</code>、<code>0.5</code>、<code>2s</code> 或 <code>2秒</code>；范围 1/8000–3600 秒。</p>
               <p class="field-error" id="ndBaseError" data-error-for="baseShutter"></p>
             </div>
 
             <div class="field">
               <label for="ndStops">滤镜减光档位</label>
               <div class="control control--roomy"><input id="ndStops" name="stops" type="text" inputmode="decimal" value="10" aria-describedby="ndStopsHint ndStopsError"><span class="unit">档</span></div>
-              <p class="field-hint" id="ndStopsHint">每 1 档让快门时间 ×2；可填小数叠加不同滤镜，0–24 档。</p>
+              <p class="field-hint" id="ndStopsHint">每 1 档让所需快门时间变为 2 倍；可填 0–24 的小数，用于叠加不同滤镜。</p>
               <p class="field-error" id="ndStopsError" data-error-for="stops"></p>
             </div>
 
-            <div class="preset-row" aria-label="常用减光档位快捷值">
+            <div class="preset-row" aria-label="常用减光档位">
               <button class="preset-chip" type="button" data-nd-preset="0" aria-pressed="false">无 ND · 0 档</button>
               <button class="preset-chip" type="button" data-nd-preset="1" aria-pressed="false">ND2 · 1 档</button>
               <button class="preset-chip" type="button" data-nd-preset="3" aria-pressed="false">ND8 · 3 档</button>
               <button class="preset-chip" type="button" data-nd-preset="6" aria-pressed="false">ND64 · 6 档</button>
               <button class="preset-chip" type="button" data-nd-preset="10" aria-pressed="true">ND1000 · 10 档</button>
             </div>
-            <p class="section-hint">滤镜环上的 ND 编号通常是“透光比例分之一”，不是档位数。不同品牌的标称可能略有偏差，堆叠也会产生色偏，长曝前先试拍一张。</p>
+            <p class="section-hint">滤镜环上的 ND 编号通常表示透光比例的分母，并不是档位数。不同滤镜的实际密度会有偏差，堆叠还可能产生暗角与色偏，正式长曝前建议先试拍。</p>
 
             <div class="sheet-actions">
               <button class="reset-btn" type="button" data-reset="nd"><span aria-hidden="true">↺</span> 恢复默认参数</button>
-              <span class="live-note">输入时自动计算</span>
+              <span class="live-note">输入时自动重算</span>
             </div>
           </form>
 
           <aside class="result-card result-card--nd" aria-label="减光长曝计算结果">
             <div class="result-top">
-              <span class="result-tag">LONG EXPOSURE / RESULT</span>
-              <span class="result-status" id="ndStatus">实时重算</span>
+              <div class="result-ident"><span class="result-tag">ND / RESULT</span><span class="result-status" id="ndStatus">实时重算</span></div>
+              <button class="copy-btn" type="button" id="ndCopy" data-copy="nd"><svg class="copy-glyph" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 5.5v-3h-8v8h3"/></svg><span>复制长曝结果</span></button>
             </div>
             <div class="invalid-box" id="ndInvalid" hidden>
-              <p class="invalid-kicker">CHECK YOUR INPUTS</p>
-              <h3>这组减光参数还读不通</h3>
+              <p class="invalid-kicker">INPUT OUT OF RANGE</p>
+              <h3>当前输入无法换算快门时间</h3>
               <ul id="ndErrorSummary"></ul>
-              <p>改好左边标红的输入框，结果会自动回来。</p>
+              <p>请按左侧标红的字段提示修正输入，结果会立即恢复。</p>
             </div>
             <div id="ndResult">
               <div class="readout readout--nd">
@@ -362,8 +358,8 @@
                 <p class="nd-camera-ref" id="ndCameraRef">相机常用档位 · <strong>8 秒</strong></p>
               </div>
 
-              <div class="nd-equation" aria-label="减光计算式">
-                <div class="nd-equation-row"><span>没加滤镜</span><strong id="ndBaseOut">1/125 秒</strong></div>
+              <div class="nd-equation" aria-label="减光换算过程">
+                <div class="nd-equation-row"><span>未加滤镜</span><strong id="ndBaseOut">1/125 秒</strong></div>
                 <div class="nd-times" aria-hidden="true">×</div>
                 <div class="nd-equation-row"><span>亮度衰减</span><strong id="ndFactorOut">2<sup>10</sup> = 1024 ×</strong></div>
                 <div class="nd-equals" aria-hidden="true">=</div>
@@ -377,25 +373,60 @@
                 <div><dt>基准快门</dt><dd id="ndBaseSeconds">0.008 秒</dd></div>
               </dl>
 
-              <p class="result-note">“相机常用档位”只是就近取整，不等于精确曝光。普通相机最长曝光约 30 秒，更久请改用 B 门、快门线或手动计时，并以直方图和高光试拍复核。</p>
+              <p class="result-note">“相机常用档位”仅在 1/8000 秒至 60 秒的常用列表里就近取整，不等于精确曝光。更长的曝光会提示使用 B 门并手动计时；实际 ND 密度、堆叠色偏与长曝互易律需要试拍并用直方图复核。</p>
             </div>
-            <button class="copy-btn" type="button" id="ndCopy" data-copy="nd"><span aria-hidden="true">▣</span> 复制长曝结果</button>
           </aside>
         </section>
       </div>
-
-      <p class="privacy-line"><span aria-hidden="true">◉</span> 所有输入只留在这台设备的浏览器里。没有账号、统计、广告或第三方请求；工具只做几何与曝光算术，不替代实际试拍。</p>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-brand"><span>取景尺</span><span>FRAMECALC</span></div>
-    <p>取景、景深与 ND 曝光，在开拍前算清楚。</p>
+    <p>本地计算，无须账号或网络连接；输入不会上传。</p>
     <div class="footer-links">
-      <a href="docs/GUIDE.html">公式、假设与边界</a>
-      <a href="https://github.com/Lucia52100/framecalc" target="_blank" rel="noopener noreferrer">源代码 ↗</a>
+      <a href="docs/GUIDE.html">完整公式与边界</a>
+      <a href="https://github.com/Lucia52100/framecalc" target="_blank" rel="noopener noreferrer">源代码 <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
+
+  <dialog class="tool-intro" id="toolIntro" role="dialog" aria-modal="true" aria-labelledby="introTitle" aria-describedby="introSummary">
+    <div class="intro-head">
+      <div>
+        <p class="intro-kicker">FIELD MANUAL / 工具介绍</p>
+        <h2 id="introTitle">取景尺 Framecalc</h2>
+      </div>
+      <button class="intro-close" id="introClose" type="button" data-intro-close aria-label="关闭工具介绍"><span aria-hidden="true">关闭</span><kbd aria-hidden="true">ESC</kbd></button>
+    </div>
+    <div class="intro-scroll">
+      <p class="intro-summary" id="introSummary">取景尺把拍摄前常用的三项几何与曝光估算放在同一块离线工作台上：核对取景覆盖、判断清晰范围，以及把 ND 减光档位换算成快门时间。它适合在确定机位、对焦和长曝参数前做快速核算；输出都是近似值，现场仍需用试拍与直方图复核。</p>
+      <div class="intro-grid">
+        <section class="intro-mode">
+          <p class="intro-index">01 / FRAME</p>
+          <h3>取景范围与视角</h3>
+          <p>输入画幅、镜头焦距与到主体的距离，得到画面覆盖宽高、水平 / 垂直 / 对角视角、全画幅等效焦距、对角线裁切系数和覆盖面积。模型按无限远对焦的直线镜头估算，近摄呼吸、畸变与倾斜移轴需要另行留量。</p>
+          <p class="intro-example"><span>示例</span>全画幅 36 × 24 mm、35 mm 焦距、主体在 5 m 处：画面覆盖 5.14 × 3.43 m，水平视角 54.4°，覆盖面积约 17.63 m²。</p>
+        </section>
+        <section class="intro-mode">
+          <p class="intro-index">02 / DEPTH OF FIELD</p>
+          <h3>景深边界与超焦距</h3>
+          <p>输入画幅、焦距、光圈值和对焦距离，得到近界、远界、景深总长、超焦距、容许弥散圆与放大倍率。采用薄透镜近似，容许弥散圆取传感器对角线 ÷ 1500，并以 100% 观看为参照；缩图、放印、裁切与观看距离都会改变清晰观感。</p>
+          <p class="intro-example"><span>示例</span>全画幅、50 mm、f/2.8、对焦 3 m：清晰范围约 2.74–3.32 m，超焦距约 31 m。对焦达到超焦距时远界为 ∞；对焦距离必须大于焦距。</p>
+        </section>
+        <section class="intro-mode">
+          <p class="intro-index">03 / ND LONG EXPOSURE</p>
+          <h3>ND 减光与长曝快门</h3>
+          <p>输入未加滤镜时的基准快门和滤镜总减光档位，得到建议快门、精确秒数、相机邻近档位、进光比例与透光比例。换算关系为：基准快门 × 2^减光档位。档位可填小数，用来相加叠加的滤镜。</p>
+          <p class="intro-example"><span>示例</span>基准 1/125 秒叠加 10 档减光（2^10 = 1024 ×），精确结果为 8.192 秒，就近相机常用档位为 8 秒。实际滤镜密度、堆叠色偏与互易律不被自动校正，正式拍摄前请试拍并用直方图复核；超过 60 秒时提示改用 B 门并手动计时。</p>
+        </section>
+      </div>
+      <div class="intro-foot">
+        <a class="intro-doc" href="docs/GUIDE.html">完整公式与边界 <span aria-hidden="true">→</span></a>
+        <p>输入仅保存在当前浏览器。按 Esc、点击遮罩或下方按钮即可返回计算台。</p>
+        <button class="intro-close" type="button" data-intro-close>返回计算台</button>
+      </div>
+    </div>
+  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 </body>

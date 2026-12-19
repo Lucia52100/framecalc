@@ -224,14 +224,14 @@
     byId('frameVfHeight').textContent = `高 ${formatSpanM(result.coverage.heightM)}`;
     byId('frameViewfinder').setAttribute('aria-label', `取景比例示意：横向覆盖 ${formatSpanM(result.coverage.widthM)}，纵向覆盖 ${formatSpanM(result.coverage.heightM)}`);
 
-    const maxWidth = 220;
-    const maxHeight = 92;
+    const maxWidth = 270;
+    const maxHeight = 96;
     const aspect = result.sensor.widthMm / result.sensor.heightMm;
     const width = aspect >= maxWidth / maxHeight ? maxWidth : maxHeight * aspect;
     const height = width / aspect;
     const rect = byId('frameViewRect');
-    rect.setAttribute('x', String(210 - width / 2));
-    rect.setAttribute('y', String(96 - height / 2));
+    rect.setAttribute('x', String(150 - width / 2));
+    rect.setAttribute('y', String(60 - height / 2));
     rect.setAttribute('width', String(width));
     rect.setAttribute('height', String(height));
   }
@@ -493,6 +493,70 @@
     showToast(copied ? `${MODE_LABELS[mode]}结果已复制。` : '复制没有成功，请手动选择结果文字。');
   }
 
+  function initIntroDialog() {
+    const trigger = byId('introTrigger');
+    const dialog = byId('toolIntro');
+    const closeButton = byId('introClose');
+    if (!trigger || !dialog || !closeButton || typeof dialog.showModal !== 'function') return;
+
+    trigger.setAttribute('aria-expanded', 'false');
+
+    function getFocusable() {
+      return Array.from(dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+        .filter((element) => !element.hidden && !element.closest('[hidden]') && element.getClientRects().length > 0);
+    }
+
+    function dismissIntro() {
+      if (!dialog.open) return;
+      dialog.close();
+      document.documentElement.classList.remove('intro-open');
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.focus({ preventScroll: true });
+    }
+
+    trigger.addEventListener('click', () => {
+      if (dialog.open) return;
+      document.documentElement.classList.add('intro-open');
+      trigger.setAttribute('aria-expanded', 'true');
+      dialog.showModal();
+      closeButton.focus({ preventScroll: true });
+    });
+
+    for (const button of dialog.querySelectorAll('[data-intro-close]')) {
+      button.addEventListener('click', dismissIntro);
+    }
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      dismissIntro();
+    });
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dismissIntro();
+    });
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        dismissIntro();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const focusable = getFocusable();
+      if (!focusable.length) {
+        event.preventDefault();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey && (active === first || !dialog.contains(active))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || !dialog.contains(active))) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+  }
+
   function init() {
     buildControls();
     state = restoreState();
@@ -536,6 +600,7 @@
     for (const button of document.querySelectorAll('[data-copy]')) {
       button.addEventListener('click', () => { copySummary(button.dataset.copy); });
     }
+    initIntroDialog();
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {

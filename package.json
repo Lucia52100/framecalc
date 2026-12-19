@@ -1,8 +1,8 @@
 {
   "name": "framecalc",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "取景尺 Framecalc — 离线摄影前期计算工具，用于估算取景范围、景深与 ND 长曝时间。",
+  "description": "取景尺 Framecalc：离线摄影前期计算台，估算取景范围与视角、薄透镜景深和 ND 长曝快门。",
   "license": "MIT",
   "scripts": {
     "test": "node --test tests/calc.test.cjs tests/site.test.cjs",
