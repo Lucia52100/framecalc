@@ -2,11 +2,11 @@
 
 **精密取景、景深与 ND 长曝的离线计算台。** 取景尺把拍摄前的三组估算放在同一个浏览器工作台：取景覆盖与视角、薄透镜景深，以及减光后的快门时间。打开首屏即可输入参数、读取当前结果并复制文本；界面说明和适用边界不会挡在计算之前。
 
-[打开在线版](https://lucia52100.github.io/framecalc/) · [阅读公式与边界](docs/GUIDE.html) · [查看版本记录](CHANGELOG.md)
+[打开在线版](https://lucia52100.github.io/framecalc/) · [阅读公式与边界](docs/GUIDE.html) · [查看版本记录](CHANGELOG.md) · [下载 v1.1.0 离线包](https://github.com/Lucia52100/framecalc/releases/tag/v1.1.0)
 
 ![取景尺 Framecalc 桌面端首屏：冷调石墨工作台、左侧测距刻线、中央取景计算结果与右侧读数面板](docs/screenshots/framecalc-desktop.png)
 
-当前仓库版本为 **1.1.0**。公开部署与发布包由维护者另行完成，不以下面的开发命令代替上线。
+当前版本为 **1.1.0**，在线版与离线发布包共用同一版本号；下面保留从源码运行、测试和打包的开发命令。
 
 ## 能算什么
 
